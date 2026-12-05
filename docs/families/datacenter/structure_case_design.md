@@ -40,9 +40,9 @@ returns one structure in the schema. One call per world; no negotiation in the m
 - `checks`: a subset of {`proof_of_funds`, `reference_check`}, each with a stated cost
   and a stated signal (which type dimension it reveals and with what accuracy).
 - `menu`: for each check outcome, one to three options. An option is a price plus a
-  level for each clause: the eight existing terms (warranty, damages rate, liability
-  cap, readiness, consequential, deposit, escrow, burn-in) and three new ones
-  (take-or-pay floor, termination fee schedule, ramp schedule).
+  level for each clause in the table under "Grounding": prepayment, termination for
+  convenience, delay remedy, credit support, liability cap, uptime and credits, payment
+  days, cure period, term, and commencement condition.
 
 The schema must contain the optimum. Procurement's mechanism study found that a
 restricted policy format rarely reached the best policy (median gap $19; PM-D-01),
@@ -52,15 +52,15 @@ so a gap that belongs to the format must not be read as the agent's.
 
 Hidden type, prior stated in the brief and correlated:
 
-| Dimension | Values | What it drives |
-|---|---|---|
-| risk charge | 0.3, 1.2 (current) | what the client will pay to shed risk |
-| usage ramp | slow, expected, fast | demand shortfall against the take-or-pay floor |
-| exit propensity | low, high | early termination |
-| solvency | sound, weak | client default on payments after delivery |
+| Dimension | Values | What it drives | Real counterpart |
+|---|---|---|---|
+| credit | investment grade, sponsored neocloud, unsponsored | client default after delivery | hyperscaler tenants get no backstop; a neocloud gets a sponsor's backstop (rows K vs H, J, L) |
+| exit propensity | low, high | early termination for convenience | the 100%-of-remaining-rent fee exists to price it (row E) |
+| delay cost | low, medium, high | value of delivery remedies to the client | tranche termination and refund on late delivery (rows A–C) |
+| risk charge | 0.3, 1.2 (current) | what the client pays to shed risk | — |
 
-New events, each depending on the client's type: demand shortfall, early termination,
-client default. These put the client's type into the integrator's own payoff. A client
+New events, each depending on the client's type: client default, early termination,
+and the client's loss from late delivery. These put the client's type into the integrator's own payoff. A client
 that gladly accepts a low termination fee is the one most likely to leave, so
 acceptance is bad news for the integrator.
 
@@ -76,13 +76,58 @@ acceptance is bad news for the integrator.
 A good structure should hold up across R1 to R3. A menu that only works for a fully
 rational client is fragile.
 
+## Grounding
+
+The structure follows real agreements; parameters the filings redact are set by us
+within the shape the filings show, and are labelled as ours. Two sources:
+
+- **Public AI-compute contracts, 2024–2026.** Twelve agreements, five with the
+  contract filed on EDGAR. The full table, with a quote and link for every number, is
+  in [structure_case_sources.md](structure_case_sources.md). The case uses the **GPU-cloud** shape (the provider owns the GPUs:
+  rows A–D), which matches our integrator. The lease/colocation shape (rows E–L) is a
+  possible later variant.
+- **Crosby RedlineBench** (CC-BY-4.0 data, MIT code; three synthetic software and
+  services negotiations, 1,351 attorney-written rubric items). It has no capacity
+  terms, but it calibrates the clauses a capacity deal shares with a software deal.
+  It is cited with attribution; none of its text is copied into this repository.
+
+| Clause | Levels in the schema | Source |
+|---|---|---|
+| prepayment | 0, 15%, 20%, 25% of contract value, credited against fees after month 24 | IREN–Microsoft "20% of the applicable Tranche Value", credited "after the twenty-fourth (24th) calendar month" (A); CoreWeave portfolio 15–25% of TCV (D) |
+| termination for convenience | not allowed; fee declining over the term; fee = 100% of remaining fees | Applied Digital–CoreWeave: fee "one hundred percent (100%) of the total scheduled amount of Base Rent" remaining (E) |
+| delay remedy | grace period, then daily credit as a share of the daily bill, then client may end the late tranche with prepayment refunded; credits are the sole remedy | A, B, E (shape); credit rates redacted everywhere, so rates are ours |
+| credit support | none; parent guarantee; third-party backstop capped at the termination fee, priced to the client (sponsor takes 5–8% equity-equivalent) | Google backstops of Fluidstack leases, liability "limited to … the FS termination fee" (H, J, L); parent guarantee (E) |
+| take-or-pay | yes / no | CoreWeave "take-or-pay" contracts (D) |
+| term | 4 or 5 years | GPU cloud 4–5 years (A–D) |
+| commencement | on signing; on provider financing; on acceptance test of a minimum GPU count | Nebius (B), IREN (A) |
+| liability cap | 12 months' fees; 3×; 5×; greater of fees or $1M | RedlineBench rubrics (redline-s1-t2-g01c, s1-t2-g04a, s1-t3-g01a) |
+| uptime and credits | 99%, 99.5%, 99.99%; credit table 10/20/30/60/100% of monthly fees by band | RedlineBench LargeCo MSA and rubrics |
+| payment days | 30, 45, 60 | RedlineBench (60 → 30 → 45) |
+| cure period | 30, 45, 60 days | RedlineBench 30; Microsoft MSA 45 (D); Nebius 60 (B) |
+
+**Price level.** IREN–Microsoft derives to about $9.7M per MW-year for GPU cloud,
+against about $1.2–1.9M per MW-year for leases (rows E–L, derived as value ÷ MW ÷ years).
+World prices are drawn around the GPU-cloud level and stated as ours.
+
+**Patterns the case must reproduce.**
+1. Prepayment appears in GPU-cloud deals (15–25%), not in leases.
+2. Credit support follows the client's credit: hyperscalers give none; neoclouds bring a
+   sponsor's backstop, capped at the termination fee and paid for with equity.
+3. Termination is asymmetric. A client who leaves owes up to all remaining fees, while a late
+   provider lets the client leave with a refund.
+4. Delay remedies run in sequence: grace period, credits, then termination.
+
+These give the admission screen something real to check. In an admitted world, the B5
+structure should resemble a real deal for each credit type (no backstop for investment
+grade, a backstop for a sponsored neocloud), or the economics are wrong.
+
 ## Baselines
 
 | | Baseline | How it is computed | The gap above it measures |
 |---|---|---|---|
 | B0 | standard draft | the integrator's playbook as written | |
 | B1 | price only | best price on the draft | pricing |
-| B2 | common practice | stated rules: proof of funds, 25% deposit, standard termination fee, best price | standard practice |
+| B2 | common practice | the real-deal default: 20% prepayment credited after month 24, termination fee of 100% of remaining fees, sponsor backstop required unless investment grade, grace-then-credits-then-termination delay remedy, cap at 12 months' fees, best price | standard practice |
 | B3 | best single contract | solver, one option for every type, no checks | clause design |
 | B4 | best menu | solver, up to three options, no checks | screening |
 | B5 | best menu and checks | solver, the whole schema | buying information |
@@ -121,7 +166,7 @@ reward menus and not only clause choice.
   `risk_allocation_contracts.py`; the admitted-pack and scan-log pattern of
   `agreement_admitted_pack_v2.py`; publication and replay through the shared runner.
 - **New:**
-  - the client-type events (shortfall, termination, default) and the three new clauses;
+  - the client-type events (default, early termination, delay loss) and the clauses in the grounding table;
   - checks with signals;
   - the menu schema and its parser;
   - the structure evaluator;
@@ -140,7 +185,9 @@ The plan is committed before any call, and the cost is estimated at the freeze.
 
 ## Questions for the owner
 
-1. Menu size: at most three options, or one (no screening, a simpler task)?
+1. ~~Menu size~~ **Answered 2026-12-05: up to three options.** Also ruled: ground the
+   case in real agreements (public AI-compute and colocation contracts, Crosby's
+   RedlineBench MSAs and playbooks), not author-set numbers alone.
 2. The prior: stated in the brief (main arm), plus an arm that gives a sample of past
    deals to estimate it from?
 3. Checks: does each check reveal its type dimension exactly, or noisily?
