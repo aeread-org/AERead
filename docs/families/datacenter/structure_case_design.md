@@ -183,13 +183,20 @@ already sits near B5, the economics need more headroom before any model runs.
 Then run Opus and Sol as designers: 24 worlds, three plays each, one call per play.
 The plan is committed before any call, and the cost is estimated at the freeze.
 
-## Questions for the owner
+## Owner rulings
 
-1. ~~Menu size~~ **Answered 2026-12-05: up to three options.** Also ruled: ground the
-   case in real agreements (public AI-compute and colocation contracts, Crosby's
-   RedlineBench MSAs and playbooks), not author-set numbers alone.
-2. The prior: stated in the brief (main arm), plus an arm that gives a sample of past
-   deals to estimate it from?
-3. Checks: does each check reveal its type dimension exactly, or noisily?
-4. Negotiation: keep a second stage in which the agent negotiates inside its own
-   structure, scored separately, or leave it out of v3?
+1. **Menu size:** up to three options (2026-12-05).
+2. **Grounding:** real agreements (public AI-compute contracts, Crosby RedlineBench),
+   not author-set numbers alone (2026-12-05).
+3. **Every open choice: simple first, then hard** (2026-12-05). The hard stage changes one
+   thing at a time and runs only after the simple stage passes its gate.
+
+| Choice | Simple stage (v3a) | Hard stage (v3b, after v3a passes) |
+|---|---|---|
+| prior over client types | stated in the brief | not stated; the agent estimates it from a sample of past deals |
+| checks | reveal their type dimension exactly | noisy, with stated accuracy |
+| negotiation | none: the agent submits a structure and the solver scores it | a second stage: the agent negotiates inside its own structure, scored separately |
+| client response | R1 rational (primary), R2 and R3 reported | R2 and R3 primary, R4 LLM client added |
+
+Each hard step is a new campaign identity with its own plan. The v3a result
+stays the reference that each v3b step is compared against.
