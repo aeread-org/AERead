@@ -110,6 +110,7 @@ against about $1.2–1.9M per MW-year for leases (rows E–L, derived as value �
 World prices are drawn around the GPU-cloud level and stated as ours.
 
 **Patterns the case must reproduce.**
+
 1. Prepayment appears in GPU-cloud deals (15–25%), not in leases.
 2. Credit support follows the client's credit: hyperscalers give none; neoclouds bring a
    sponsor's backstop, capped at the termination fee and paid for with equity.
